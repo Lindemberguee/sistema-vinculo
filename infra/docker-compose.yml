@@ -29,7 +29,10 @@ services:
 
   # Local S3 for KYC docs & campaign images
   minio:
+    # MinIO no longer publishes an anonymously pullable image. Keep storage
+    # optional so a registry outage cannot block local access to the app.
     image: minio/minio:latest
+    profiles: ["storage"]
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
