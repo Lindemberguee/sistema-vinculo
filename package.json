@@ -15,6 +15,8 @@
     "build": "turbo run build",
     "start": "turbo run start",
     "start:prod": "node scripts/start-prod.mjs",
+    "pm2:start": "pm2 startOrReload ecosystem.config.cjs --only sistema-vinculo --update-env",
+    "pm2:stop": "pm2 delete sistema-vinculo",
     "lint": "turbo run lint",
     "lint:tokens": "node scripts/check-tokens.mjs",
     "test": "turbo run test",
@@ -23,7 +25,8 @@
     "db:generate": "pnpm --filter @donation/db generate",
     "db:migrate": "pnpm --filter @donation/db migrate",
     "db:seed": "pnpm --filter @donation/db seed",
-    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d postgres redis mailhog",
+    "infra:up:storage": "docker compose -f infra/docker-compose.yml --profile storage up -d minio",
     "infra:down": "docker compose -f infra/docker-compose.yml down"
   },
   "devDependencies": {
