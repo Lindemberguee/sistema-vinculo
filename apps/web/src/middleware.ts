@@ -52,7 +52,19 @@ export function middleware(req: NextRequest) {
   }
 
   if (isAdmin) {
+    // `/panel` belongs to the dashboard host. Send a mistakenly pasted panel
+    // URL to the back-office home instead of rewriting it to the nonexistent
+    // `/admin/panel` route.
+    if (url.pathname === "/panel") {
+      url.pathname = "/admin";
+      return NextResponse.redirect(url);
+    }
     if (AUTH_PATHS.has(url.pathname)) {
+      // The shared login screen normally falls back to `/panel`. On the admin
+      // host its successful destination must be the back-office route.
+      if (url.pathname === "/login" && !url.searchParams.has("callbackUrl")) {
+        url.searchParams.set("callbackUrl", "/admin");
+      }
       url.pathname = `/panel${url.pathname}`;
       return NextResponse.rewrite(url);
     }
